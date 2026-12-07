@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ee">
+  <title>幼兒園活動相簿｜一起長大的日子</title>
+  <style>
+    :root{--ink:#27352f;--muted:#78847a;--paper:#f7f5ee;--leaf:#657c66;--line:#dedfd5;--sun:#e9bd68}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+    .topbar{height:66px;padding:0 clamp(20px,6vw,90px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e5e4dc;background:#faf9f4}
+    .brand{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:700;letter-spacing:.08em}.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#dce6d8;color:#55705a;font-size:17px}
+    .topnote{font-size:12px;color:var(--muted);letter-spacing:.06em}
+    main{max-width:1240px;margin:auto;padding:0 clamp(20px,6vw,90px) 80px}
+    .hero{padding:78px 0 48px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:end}
+    .eyebrow{font-size:11px;letter-spacing:.22em;color:var(--leaf);font-weight:700;text-transform:uppercase;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:26px;height:1px;background:var(--leaf)}
+    h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(38px,6vw,68px);line-height:1.18;letter-spacing:.035em;font-weight:500;margin:17px 0 16px}h1 em{font-style:normal;color:var(--leaf)}
+    .intro{font-size:14px;line-height:1.9;color:#758078;max-width:480px;margin:0}
+    .hero-card{justify-self:end;position:relative;width:min(100%,310px);padding:25px 26px 23px 31px;background:#e9eee4;border-radius:3px 55px 3px 3px;transform:rotate(1deg)}.hero-card:before{content:"✳";position:absolute;right:24px;top:19px;color:#a5b79f;font-size:23px}.hero-card small{color:#82907f;letter-spacing:.12em;font-size:10px}.hero-card strong{display:block;font:500 27px "Noto Serif TC","Songti TC",serif;margin:12px 0 4px}.hero-card span{font-size:12px;color:#718071}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:26px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid transparent;background:transparent;border-radius:99px;padding:9px 16px;color:#778078;font:inherit;font-size:12px;cursor:pointer;transition:.2s}.filter:hover{color:var(--ink);background:#eeeee7}.filter.active{background:var(--leaf);color:white}.count{font-size:12px;color:#869087;white-space:nowrap}.count b{font-size:16px;color:var(--ink);font-weight:500;margin-right:4px}
+    .section-heading{display:flex;align-items:baseline;gap:12px;margin:35px 0 16px}.section-heading h2{font:500 22px "Noto Serif TC","Songti TC",serif;margin:0;letter-spacing:.04em}.section-heading span{font-size:11px;color:#99a198;letter-spacing:.12em}
+    .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card{min-width:0;background:#fff;border:1px solid #e9e8e0;padding:8px 8px 13px;border-radius:3px;cursor:pointer;transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #34463212}.photo{height:clamp(150px,19vw,225px);overflow:hidden;background:#e7e7df;position:relative}.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}.card:hover .photo img{transform:scale(1.04)}.photo:after{content:"↗";position:absolute;right:10px;bottom:10px;width:28px;height:28px;border-radius:50%;background:#ffffffdf;color:#536452;display:grid;place-items:center;font-size:15px;opacity:0;transition:.2s}.card:hover .photo:after{opacity:1}.card-meta{padding:12px 5px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}.caption{font:500 15px "Noto Serif TC","Songti TC",serif}.tag{font-size:10px;color:#75836f;background:#edf1e9;border-radius:99px;padding:5px 9px;white-space:nowrap}.filename{font-size:10px;color:#a0a69e;margin:7px 5px 0;letter-spacing:.02em}
+    .empty{grid-column:1/-1;padding:52px 20px;text-align:center;color:var(--muted);background:#efeee7;font-size:14px}.footer{margin-top:62px;border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:15px;font-size:11px;color:#939b92}.footer a{color:var(--leaf);text-decoration:none;border-bottom:1px solid #b8c5b2;padding-bottom:2px}
+    .lightbox{position:fixed;inset:0;background:#18211deF;z-index:5;display:none;align-items:center;justify-content:center;padding:28px}.lightbox.open{display:flex}.lightbox-inner{max-width:min(92vw,1050px);max-height:90vh;display:flex;flex-direction:column;align-items:center;gap:14px}.lightbox img{max-width:100%;max-height:78vh;object-fit:contain;box-shadow:0 20px 80px #0005}.lightbox-caption{color:#f5f4ed;font:16px "Noto Serif TC","Songti TC",serif}.lightbox-link{color:#d5dfcf;font-size:12px;text-decoration:none}.close,.nav{position:absolute;border:0;background:#ffffff20;color:white;cursor:pointer;border-radius:50%;display:grid;place-items:center}.close{right:25px;top:22px;width:42px;height:42px;font-size:25px}.nav{top:50%;width:48px;height:48px;font-size:26px;transform:translateY(-50%)}.prev{left:24px}.next{right:24px}.close:hover,.nav:hover{background:#ffffff38}
+    @media(max-width:850px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr .7fr}.hero-card{width:100%}}
+    @media(max-width:620px){.topnote{display:none}.hero{grid-template-columns:1fr;padding-top:54px;gap:24px}.hero-card{justify-self:start;max-width:300px}.toolbar{align-items:flex-start;flex-direction:column}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.photo{height:clamp(145px,48vw,230px)}.card{padding:6px 6px 10px}.caption{font-size:13px}.tag{font-size:9px;padding:4px 7px}.nav{width:38px;height:38px}.prev{left:8px}.next{right:8px}.footer{flex-direction:column}.lightbox{padding:18px}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="brand-mark">✿</span> 幼兒園・日常紀錄</div><div class="topnote">LITTLE MOMENTS, BIG MEMORIES</div></header>
+  <main>
+    <section class="hero"><div><div class="eyebrow">OUR LITTLE DAYS</div><h1>一起長大的<em>日子</em></h1><p class="intro">把好奇、笑聲和每一次勇敢嘗試，收藏成童年裡閃閃發亮的小故事。</p></div><div class="hero-card"><small>幼兒園活動照片・相簿</small><strong>童年拾光</strong><span>Play · Learn · Grow together</span></div></section>
+    <div class="toolbar"><nav class="filters" aria-label="照片分類"></nav><div class="count"><b id="count">20</b>張美好回憶</div></div>
+    <div id="sections"></div>
+    <footer class="footer"><span>每一個小小瞬間，都值得好好珍藏。</span><a href="https://drive.google.com/drive/folders/19dJFjIABUhTOClHigP5023OJBtr0IfqF" target="_blank" rel="noopener">在 Google Drive 查看原相簿 ↗</a></footer>
+  </main>
+  <div class="lightbox" aria-modal="true" role="dialog" aria-label="照片放大檢視"><button class="close" aria-label="關閉">×</button><button class="nav prev" aria-label="上一張">‹</button><div class="lightbox-inner"><img alt=""><div class="lightbox-caption"></div><a class="lightbox-link" target="_blank" rel="noopener">開啟 Google Drive 原始照片 ↗</a></div><button class="nav next" aria-label="下一張">›</button></div>
+  <script>
+    const photos = [
+      ["pexels-8088225.jpg","1QLxiYDv171sl4ymwpwwlvwibgs8MaAft","探索與學習","學習探索"],
+      ["pexels-8422105.jpg","1avEn5kzsrMESpCdo2HEqpIgVCBxaR5uY","探索與學習","學習探索"],
+      ["pexels-8422128.jpg","1dyvmYMO77_UwDB1oHWsG63IJmEb3qFJ-","探索與學習","學習探索"],
+      ["pexels-8422129.jpg","13hXkkPs-rqKDu7FC6KvMCH2INN7UOwp-","探索與學習","學習探索"],
+      ["pexels-8422141.jpg","1KnhHch05nnmNCRq1WDEo6I0YWrvSzSvi","探索與學習","學習探索"],
+      ["pexels-8422175.jpg","1o1JDXj_9BIJwfdhaWEXcxGyfn4aY-0jq","探索與學習","學習探索"],
+      ["pexels-8422254.jpg","1QluLLVutNKU0-lPVgcJP8N-Qr0OUnK5A","創意與手作","創意手作"],
+      ["pexels-8422255.jpg","1nLL0L6fFhVyjBkuA5bHhZVW1JfXy249I","創意與手作","創意手作"],
+      ["pexels-8422262.jpg","1FrvvZAZ3LYzB2FyKLOsLgIKett82c9dy","創意與手作","創意手作"],
+      ["pexels-8535233.jpg","1SbsG-wyrMu_xLnHuwA2GzJhD6VtmjXmm","校園與環境","校園日常"],
+      ["pexels-8535234.jpg","1eLkIIUh4swn2zB0vR9jrY4-M4p4vlgY-","校園與環境","校園日常"],
+      ["pexels-8535568.jpg","1d9jsrYqqBqgWeyEW89b0cLmcP2Nk228J","校園與環境","校園日常"],
+      ["pexels-8612915.jpg","16P3fQvA2RIITy2xVhez-pLjeO0QoXXFq","一起玩耍","遊戲時光"],
+      ["pexels-8612926.jpg","1arjncK0Zzcw75jtUBA_R_Fd6h8Gc5ioI","一起玩耍","遊戲時光"],
+      ["pexels-8613087.jpg","13hpjvxAxKHB-N1Mb9i1T1A53DuM0-l1i","一起玩耍","遊戲時光"],
+      ["pexels-8613153.jpg","1CrMePXc6JrzPiZoRnozE971jGCUZ17Av","一起玩耍","遊戲時光"],
+      ["pexels-10498532.jpg","1n5-vdrGCmckAILJjrIdAhW3oDunmjjx5","探索與學習","學習探索"],
+      ["pexels-18830131.jpg","14VVryjvhloAcnVkCPO9rJ7-vZX5P_Oo0","創意與手作","創意手作"],
+      ["pexels-35573005.jpg","1bSCFSOIYo9S838v16xo3Pgo-uhWh9hg9","一起玩耍","遊戲時光"],
+      ["pexels.jpeg","16V2ZsxI9f-ffm5KxmhCJlrdVsI6Sj3th","校園與環境","校園日常"]
+    ].map(([name,id,group,tag])=>({name,id,group,tag,url:`https://drive.google.com/uc?export=view&id=${id}`,thumb:`https://drive.google.com/thumbnail?id=${id}&sz=w800`}));
+    const groups=["全部照片",...new Set(photos.map(p=>p.group))];let active="全部照片",current=0;
+    const filters=document.querySelector('.filters'),sections=document.querySelector('#sections');
+    groups.forEach(g=>{const b=document.createElement('button');b.className='filter'+(g===active?' active':'');b.textContent=g;b.onclick=()=>{active=g;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()};filters.append(b)});
+    function render(){const shown=active==='全部照片'?photos:photos.filter(p=>p.group===active);document.querySelector('#count').textContent=shown.length;sections.innerHTML='';if(active!=='全部照片'){sections.append(makeSection(active,shown));return}groups.slice(1).forEach(g=>sections.append(makeSection(g,photos.filter(p=>p.group===g))))}
+    function makeSection(group,list){const section=document.createElement('section');section.className='photo-section';const h=document.createElement('div');h.className='section-heading';h.innerHTML=`<h2>${group}</h2><span>${String(list.length).padStart(2,'0')} MOMENTS</span>`;const grid=document.createElement('div');grid.className='gallery';list.forEach(p=>{const i=photos.indexOf(p),card=document.createElement('article');card.className='card';card.tabIndex=0;card.innerHTML=`<div class="photo"><img src="${p.thumb}" alt="${p.group}照片" loading="lazy" referrerpolicy="no-referrer"></div><div class="card-meta"><span class="caption">${p.group}</span><span class="tag">${p.tag}</span></div><div class="filename">${p.name}</div>`;card.onclick=()=>open(i);card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}};grid.append(card)});section.append(h,grid);return section}
+    const box=document.querySelector('.lightbox'),big=box.querySelector('img');function open(i){current=i;show();box.classList.add('open');document.body.style.overflow='hidden'}function show(){const p=photos[current];big.src=p.url;big.alt=p.group;box.querySelector('.lightbox-caption').textContent=`${p.group}　·　${p.name}`;box.querySelector('.lightbox-link').href=`https://drive.google.com/file/d/${p.id}/view`}
+    function move(d){current=(current+d+photos.length)%photos.length;show()}box.querySelector('.close').onclick=()=>{box.classList.remove('open');document.body.style.overflow=''};box.querySelector('.prev').onclick=()=>move(-1);box.querySelector('.next').onclick=()=>move(1);box.onclick=e=>{if(e.target===box)box.querySelector('.close').click()};document.addEventListener('keydown',e=>{if(!box.classList.contains('open'))return;if(e.key==='Escape')box.querySelector('.close').click();if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)});render();
+  </script>
+</body>
+</html>
